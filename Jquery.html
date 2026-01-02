@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jquery</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" rel="stylesheet"/>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+<style>
+
+    body {
+        background-color: black;
+        color: white; 
+    }
+    h1{
+        color:rgb(253, 251, 251);
+        text-align: center;
+        width: 100%;
+    background: linear-gradient(to left, red, black);
+        border: 1px solid black;
+    }
+    
+
+#panel, #flip {
+
+    padding: 5px;    font-size: 18px;
+
+    text-align: center;
+
+    background-color: #555;
+
+    color: white;  border: solid 1px #666;
+
+    border-radius: 3px;}
+
+#panel {
+
+    padding: 50px;
+
+    display: none;
+
+}
+
+</style>
+
+</head>
+<body>
+    <!-- Header -->
+  <header class="bg-dark text-white py-5">
+    <div class="container-fluid text-center">
+      <h1 class="display-4"> <span class="glyphicon glyphicon-home"></span> Mon Projet de Référence jQuery</h1>
+      <p class="lead">Un guide interactif pour maîtriser les méthodes jQuery à travers des exemples pratiques.</p>
+      <a href="#about" class="btn btn-primary btn-lg mt-3">En savoir plus</a>
+    </div>
+  </header>
+
+  <!-- Section About -->
+  <section id="about" class="py-5">
+    <div class="container bg-success">
+      <h2 class="text-center mb-4"> <span class="glyphicon glyphicon-info-sign"></span> À propos de ce projet</h2>
+      <p>
+        <span class="glyphicon glyphicon-leaf"></span>Cette page a été créée dans le but d'apprendre, de pratiquer et de partager mes connaissances en jQuery. Chaque méthode est illustrée avec des exemples basique pour vous aider à mieux comprendre leur fonctionnement.
+        <br> Je l'ai conçu en révisant les cours reçus sur jQuery et Bootstrap en tant que parfait débutant, mais j'espère qu'il pourra tout de même vous aider à maîtriser ou, tout au moins, à comprendre les notions énoncées ici.
+        
+      </p>
+    </div>
+  </section>
+    <div class="container-fluid mt-4">
+<h1><span class="glyphicon glyphicon-star"></span> jquery exemples</h1> <br>
+
+
+<div class="mb-3">
+    <h2 style="color: darkgreen;">Création d'un input simple <br>( on en aura besoin un peu plus tard pour un exemple)</h2>
+
+    <label for="exampleInput" class="form-label">Entrez un texte :</label>
+    <input type="text" id="exampleInput" class="form-control" placeholder="Tapez quelque chose">
+  </div>
+
+  <button id="showInput" class="btn btn-primary">Afficher le texte</button>
+
+  <p id="displayText" class="mt-3" style="font-weight: bold;"></p>
+</div>
+<h3 class="bg-success">Code correspondant</h3>
+<pre>
+<code style="color: rgb(149, 85, 252)">
+    &lt;div class="mb-3"&gt;
+        &lt;h2 style="color: darkgreen;"&gt;Création d'un input simple &lt;br&gt;( on en aura besoin un peu plus tard pour un exemple)&lt;/h2&gt;
+    
+        &lt;label for="exampleInput" class="form-label"&gt;Entrez un texte :&lt;/label&gt;
+        &lt;input type="text" id="exampleInput" class="form-control" placeholder="Tapez quelque chose"&gt;
+      &lt;/div&gt;
+    
+      &lt;button id="showInput" class="btn btn-primary"&gt;Afficher le texte&lt;/button&gt;
+    
+      &lt;p id="displayText" class="mt-3" style="font-weight: bold;"&gt; &lt;/p&gt;
+    &lt;/div&gt;
+</code>
+</pre>
+<div class="card mb-3">
+    <div class="card-body">
+    <h2 class="card-title" style="color: darkgreen;">evenement DOM chargé</h2>
+    <p class="card-text">elle permet d'executer une fonction lorsque le document est chargé</p>
+        <script> 
+            $(Document).ready(function(){
+                alert("le chargement à reussi !")
+            });
+        </script>
+        
+        <code>
+            
+            $(Document).ready(function(){
+                alert("le chargement à reussi !")
+            });
+        </code>
+        
+        </div>
+    </div>
+        <div class="card mb-3">
+            <div class="card-body">
+            <h2 class="card-title"style="color: darkgreen;">CLICK()</h2>
+            <p class="card-text">elle attache une fonction de gestionnaire d'événement à un élement html <br> la fonction est exécuté lorsque l'utilisateur clique sur l'événement</p>
+            <code>
+                $("p").click(function(){
+                    $(this).hide();
+                });   
+            </code>
+            <script>
+                $("p").click(function(){
+                    $(this).hide();
+                });
+            </script>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-body">
+            <h2 class="card-title"style="color: darkgreen;">DB CLICK() (double clique)</h2>
+            <p class="card-text">elle est exécutée lorsque  l'utilisateur double clique sur un element html</p>
+            <code>
+                $("p").click(function(){
+                    $(this).fadeIn("slow");
+                });   
+            </code>
+            <script>
+                $("p").click(function(){
+                    //alert("vous avez double cliqué sur le paragraphe!");
+                    $(this).fadeIn("slow");
+                });
+            </script>
+            </div>
+        </div>
+        <div class="card mb-3">
+            <div class="card-body">
+            <h2 class="card-title"style="color: darkgreen;"> Mouseenter()</h2>
+            <p class="card-text">elle est exécutée lorsque le pointeur de la souris entre dans l'élément</p>
+            <code>
+                $("p").mouseenter(function(){
+                    $(this).fadeIn("slow");
+                });   
+            </code>
+            <script>
+                $("p").mouseenter(function(){
+                    $(this).fadeIn("slow");
+                });
+            </script>
+            </div>
+        </div>
+        <div class="card mb-3">
+            <div class="card-body">
+            <h2 class="card-title"style="color: darkgreen;">Mouseleave()</h2>
+            <p class="card-text">elle est exécutée lorsque  le pointeur de la souris quitte l'élément html</p>
+            <code>
+                $("p").mouseleave(function(){
+                    $(this).fadeIn("slow");
+                });
+            </code>
+            <script>
+                $("p").mouseleave(function(){
+                    $(this).fadeIn("slow");
+                });
+            </script>
+            </div>
+        </div>
+        <div class="card mb-3">
+            <div class="card-body">
+            <h2 class="card-title"style="color: darkgreen;">Mousedown()</h2>
+            <p class="card-text">elle est exécutée lorsque  le bouton gauche de la souris est enfoncé, tandis que la souris est sur l'élément html.</p>
+            <code>
+                $("p").mousedown(function(){
+                    alert("souris enfoncé sur le paragraphe !");
+                });
+            </code>
+            <script>
+                $("p").mousedown(function(){
+                    alert("souris enfoncé sur le paragraphe !");
+                });
+            </script>
+            </div>
+        </div>
+            
+        <div class="card mb-3">
+            <div class="card-body">
+            <h2 class="card-title"style="color: darkgreen;">Focus()</h2>
+            <p class="card-text">Elle est exécuté lorsque le champ du formulaire prend le focus</p>
+            <code>
+                $("input").focus(function(){
+                $(this).css("background-color", "orange")
+               });
+            </code>
+            <script>
+               $("input").focus(function(){
+                $(this).css("background-color", "orange")
+               });
+            </script>
+            </div>
+        </div>
+        <div class="card mb-3">
+            <div class="card-body">
+            <h2 class="card-title"style="color: darkgreen;">FadeIn()</h2>
+            <p class="card-text">la methode jquery <strong>fadeIn</strong> est utilisé pour estompé un élément caché. <br>
+            il prend deux paramétres (<mark>optionnel </mark>) :  <strong>speed</strong> pour la durée de l'éffet (il peut prendre comme valeur <mark>slow</mark>, <mark>fast</mark>et <mark>milliseconds</mark>) et <strong>callback</strong> qui est la fonction à exécuter aprés la disparition compléte.</p>
+            <code>
+                $("button").click(function(){
+
+                    $(".card mb-3").fadeIn();
+                    $(".card-body").fadeIn("slow");
+                    $(".card-title").fadeIn(3000);
+                   }); 
+            </code>
+            <script>
+               $("div").click(function(){
+                $(".card mb-3").fadeIn();
+                $(".card-body").fadeIn("slow");
+                $(".card-title").fadeIn(3000);
+               });
+            </script>
+            </div>
+        </div>
+        <div class="card mb-3">
+            <div class="card-body">
+            <h2 class="card-title"style="color: darkgreen;">slide()</h2>
+            <p class="card-text">les méthodes de slide permettent de glisser les éléments vers le haut et vers le bas </p>
+            <p>Elles sont les suivantes</p>
+            <ul>
+                <li><strong>SlideDown()</strong></li>
+                <li><strong>SlideUp()</strong></li>
+                <li><strong>SlideToggle()</strong></li>  
+            </ul>
+            <summary><H3 style="color: blue;">Syntaxe</H3>
+                <code> $(selector).SlideDown(speed, callback);</code>
+            </summary> <br>
+            <mark>idem pour les paramétres <strong>speed</strong> et <strong>callback</strong></mark> <br>
+            <cite style="color:green">vous pouvez essayer avec vos propres exemples personnalisés en vous basant sur la syntaxe</cite>
+            </div>
+        </div>
+        <div class="card mb-3">
+            <div class="card-body">
+            <h2 class="card-title"style="color: darkgreen;">Les Animations : methode Animate()</h2>
+            <p class="card-text">la méthode Jquery animate permet de concevoir des animations personnalisés </p><br>
+            <summary><H3 style="color: blue;">Syntaxe</H3>
+                <code>$(selector).animate({params}, speed, callback);</code>
+            </summary> <br>
+            <mark>idem pour <strong>speed</strong> et <strong>callback</strong></mark>.
+            Seul le paramétre <strong>params</strong> est obligatoire et permet de définir les propriétés css à animer <br><br>
+            <cite>Déplacer un élément div vers la droite jusqu'à une distance de 250px</cite> <br>
+            <code>
+                $("button").click(function(){
+                    $("div").animate({left:'250px'});
+                });
+            </code>
+            <script> 
+                $("button").click(function(){
+                    $("div").animate({left:'250px'});
+                });
+            </script> <br><br>
+            <cite style="color: rgb(221, 84, 5)">par défaut les éléments html ont une position statique et ne peuvent pas étre déplacer. <br> </cite>
+            <cite style="color: green"> pour les déplacer, il faudra régler la propriété CSS <mark>position relative</mark> : <strong>fixed</strong> ou <strong>absolute</strong></cite><br>
+            <blockquote>
+                <h3><strong>Est-il possible d'animer toutes les propriétés css ?</strong></h3>
+                <P style="color: darkgreen;">Réponse</P>
+                <p>Oui, presque mais tout les noms de proprietés doivent étre de style camelCase lorsque c'est utilisé 
+                    avec la méthode animate();
+                </p><br>
+                <code>
+                    Exemple <br>
+                    $("button").click(function(){
+                        $("div").animate({
+                            left:'250px', height: '+=150px', width: '+=150px'
+
+                        });
+                    });
+                </code>
+                <script>
+                    $("button").click(function(){
+                        $("div").animate({
+                            left:'250px', height: '+=150px', width: '+=150px'
+
+                        });
+                    });
+                </script>
+                <br><br>
+                <em style="color: rgb(163, 76, 5) ;">Notons que l'animation de couleur n'est pas inclus dans le noyau
+                    de la bibliothéque de jQuery. Il faudra télécharger le plug-in d'animation de couleur à partir de jQuery.com. <br>
+                    La valeur est alors par rapport à la valeur actuelle de l'élément. Ceci est réalisé en plaçant <mark>+=</mark> ou <mark>-=</mark>
+                    devant la valeur comme c'est fait ci-dessus.
+                </em>
+            </blockquote>
+            <h3 style="color: darkgreen;">Utilisation des fonction prédéfinie</h3>
+            <p>On peut spécifier la valeur de la propriété avec <mark>show</mark> , <mark>hide</mark>, ou <mark>toggle</mark></p> <br>
+            <p style="color: blueviolet;">Exemple <br></p>
+            <code>
+                $("button").click(function(){
+                    $("div").animate({
+                        heigth: 'toggle'
+                    });
+                });
+            </code>
+            <h3 style="color: darkgreen;">Utilisation  de la fonctionnalité de file d'attente</h3>
+            <p>Par défaut, jQuery est livré avec les fonctionnalités de file d'attente pour les animations. 
+                <br> Cela signifie que si vous écrivez des animations multiples l'un aprés l'autre, jQuery crée une file d'attente 
+                <strong>interne</strong> à ces appels de méthodes. Ensuite elle les appelle une par une.
+            </p> <br>
+            <p style="color: blueviolet;">Exemple <br></p>
+            <code>
+                $("button").click(function(){
+                    var div=$("div");
+                    div.animate ({height:'300px', opacity:'0.4'}, "slow");
+                    div.animate ({width: '300px', opacity:'O.8'}, "slow");
+                    div.animate ({heigth:'100px', opacity: '0.4'}, "slow");
+                    div.animate({width:'100px', opacity:'0.8'}, "slow");
+
+                });
+            </code>
+            <script>$("button").click(function(){
+                var div=$("div");
+                div.animate ({height:'300px', opacity:'0.4'}, "slow");
+                div.animate ({width: '300px', opacity:'O.8'}, "slow");
+                div.animate ({heigth:'100px', opacity: '0.4'}, "slow");
+                div.animate({width:'100px', opacity:'0.8'}, "slow");
+            });
+        </script>
+        <cite style="color: rgb(77, 153, 1);"> L'exemple ci-dessous déplace l'élément &lt;div&gt; vers la droite 
+            puis augmente la taille de la police du text </cite><br>
+            <p style="color: rgb(63, 1, 121);">Exemple <br></p>
+            <code>
+                $("button").click(function(){
+                    var div=$("div");
+                    div.animate({left: '100px'}, "slow");
+                    div.animate({fontSize:'3rem'},"slow");
+                });
+            </code>
+            <script>
+                 $("button").click(function(){
+                    var div=$("div");
+                    div.animate({left: '100px'}, "slow");
+                    div.animate({fontSize:'3rem'},"slow");
+                });
+            </script>
+            <h3 style="color: darkgreen;">L'effet stop animation</h3>
+            <p>
+                la méthode <mark>stop()</mark> de jQuery est utilisé pour arréter une animation ou un 
+                effet avant qu'il ne termine. <br> la methode stop() fonctionne sur toutes les fonctions d'effet 
+                de jQuery, y compris le glissement <mark>slide</mark>, la décoration <mark>fade</mark> et les
+                animations personnalisées.
+            </p> <br>
+            <summary><H3 style="color: blue;">Syntaxe</H3>
+                <code>$(selector).stop(stopAll, goToEnd);</code>
+            </summary> <br>
+            <cite>le paramétre optionnel <mark>stopAll</mark> spécifie si également les animations dans la 
+            file d'attente doivent étre arretées ou non. Par défaut il est <mark>false</mark>, ce qui 
+        signifie que seul l'animation active sera arrétée, les autres animations de la listes se poursuivent <br><br>
+    Le paramétre optionnel <mark>goToEnd</mark> spécifie si l'animation en cours 
+doit terminer immédiatement.Par défaut il est <mark>false</mark> ce qui veut dire que le methode
+stop() arrete l'animation courante effectuée sur l'élément séléctionné</cite>
+            <p style="color: blueviolet;">Exemple <br></p>
+            <pre>
+            <code style="color: rgb(250, 78, 135)">
+                
+
+                    $(document).ready(function(){
+                    
+                        $("#flip").click(function(){
+                    
+                            $("#panel").slideDown(5000);
+                    
+                        });
+                    
+                        $("#stop").click(function(){
+                    
+                            $("#panel").stop();
+                    
+                        });
+                    
+                    });
+                    
+                    
+            </code>
+            </pre>
+            <script>
+
+                $(document).ready(function(){
+                
+                    $("#flip").click(function(){
+                
+                        $("#panel").slideDown(5000);
+                
+                    });
+                
+                    $("#stop").click(function(){
+                
+                        $("#panel").stop();
+                
+                    });
+                
+                });
+                </script>
+                <button id="stop">Stop sliding</button>
+                <div id="flip">Click to slide down panel</div>
+                <div id="panel">Hello world!😎 </div>
+                <cite style="color:rgb(63, 1, 121)">exemple 2</cite>
+                <pre>
+                <code style="color: rgb(250, 78, 135)">
+                    $(document).ready(function(){
+                    
+                        $("#start").click(function(){
+                    
+                            $("div").animate({left: '100px'}, 5000);
+                    
+                            $("div").animate({fontSize: '3em'}, 5000);
+                    
+                        });
+                        $("#stop").click(function(){
+                    
+                            $("div").stop();
+                    
+                        });
+                    
+                        $("#stop2").click(function(){
+                    
+                            $("div").stop(true);
+                    
+                        });
+                    
+                        $("#stop3").click(function(){
+                    
+                            $("div").stop(true, true);
+                    
+                        });
+                    
+                     });
+                    
+                </code>
+                </pre>
+                <script>
+
+                    $(document).ready(function(){
+                    
+                        $("#start").click(function(){
+                    
+                            $("div").animate({left: '100px'}, 5000);
+                    
+                            $("div").animate({fontSize: '3em'}, 5000);
+                    
+                        });
+                        $("#stop").click(function(){
+                    
+                            $("div").stop();
+                    
+                        });
+                    
+                        $("#stop2").click(function(){
+                    
+                            $("div").stop(true);
+                    
+                        });
+                    
+                        $("#stop3").click(function(){
+                    
+                            $("div").stop(true, true);
+                    
+                        });
+                    
+                     });
+                    
+                     </script>
+                     <button id="start">Start</button>
+    
+                     <button id="stop">Stop</button>
+                     
+                     <button id="stop2">Stop all</button>
+                     
+                     <button id="stop3">Stop but finish</button>
+                     
+                     <div style="background:#030303;height:100px;width:200px;position:absolute; color:white; text-transform: uppercase; font-weight: 700; font-family: Arial, Helvetica, sans-serif; text-align: center; border: 10px solid rgb(133, 1, 1);">Hello
+                     
+                     </div>
+
+            </div>
+        </div>
+        <div class="card mb-3">
+            <div class="card-body">
+            <h2 class="card-title"style="color: darkgreen;">L'enchainement des actions</h2>
+            <p class="card-text">L'enchainement permet d'éxécuter plusieurs méthode jQuery (sur le méme élément) au sein d'une 
+                seule déclaration</p><br>
+            <cite>Enchainer ensemble les méthodes <strong>css()</strong>, <strong>slideUp</strong>, et <strong>slideDown</strong>. 
+                <br> L'élément <mark>p1</mark> change d'abord en rouge, puis glisse vers le haut et ensuite vers le bas</cite> <br>
+            <code>
+                $("#p1").css("color", "red").slideUp(2000).slideDown(2000);
+            </code>
+            <script>
+                $("#p1").css("color", "red").slideUp(2000).slideDown(2000);
+            </script> <br>
+            <cite> Il est possible d'indenter si nous voulons pour les besoins de lisibilité vue que 
+                jQuery n'est pas trés stricte avec les régles
+            </cite>
+            <pre>
+                <code>
+                    $("#p1").css("color", "red")
+                    .slideUp(2000)
+                    .slideDown(2000);
+                </code>
+            </pre>
+            <mark>jQuery suprime les espaces supplémentaires et éxécute les lignes ci-dessus comme une 
+                seule ligne de code.
+            </mark>
+
+            </div>
+            </div>
+</div>
+
+<footer class="text-center">
+    <p><span class="glyphicon glyphicon-envelope"></span> Me contacter : <a href="mailto:suleymanthiao10@mail.com">suleymanthiao10@mail.com</a></p>
+  </footer>
+</body>
+</html>
